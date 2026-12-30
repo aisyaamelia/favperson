@@ -603,34 +603,6 @@
             display: block;
         }
 
-        /* Mode Cetak */
-        @media print {
-            body {
-                background: #fff !important;
-                color: #000 !important;
-            }
-            #topBar, #goldCanvas, #padlockBtn, #claspStrap, #questionModal, #photoLightbox, #controlsAfterOpen, #topHint {
-                display: none !important;
-            }
-            .book-wrapper {
-                transform: none !important;
-                width: 100% !important;
-                max-width: 760px !important;
-                height: auto !important;
-                display: grid !important;
-                grid-template-columns: 1fr 1fr !important;
-                gap: 0 !important;
-            }
-            .book-front-cover, .cover-inner, .book-base {
-                position: relative !important;
-                transform: none !important;
-                box-shadow: none !important;
-                border: 1px solid #d4af37 !important;
-            }
-            .cover-outer {
-                display: none !important;
-            }
-        }
     </style>
 </head>
 <body class="font-sans antialiased selection:bg-amber-300/30 selection:text-amber-100">
@@ -682,13 +654,6 @@
         </button>
 
         <div class="pointer-events-auto flex items-center gap-2">
-            <button id="btnPrint" class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-slate-900/70 backdrop-blur-md border border-[#e8c468]/35 text-amber-100/90 hover:bg-slate-800/80 transition-all text-xs font-medium shadow-lg" title="Cetak Kartu">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#e8c468]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-                </svg>
-                <span class="hidden sm:inline">Cetak</span>
-            </button>
-
             <button id="btnFullscreen" class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-slate-900/70 backdrop-blur-md border border-[#e8c468]/35 text-amber-100/90 hover:bg-slate-800/80 transition-all text-xs font-medium shadow-lg" title="Layar Penuh">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#e8c468]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
@@ -1304,7 +1269,6 @@
             const lightboxPhotoArea = document.getElementById('lightboxPhotoArea');
             const lightboxCaption = document.getElementById('lightboxCaption');
 
-            const btnPrint = document.getElementById('btnPrint');
             const btnFullscreen = document.getElementById('btnFullscreen');
             const btnSoundToggle = document.getElementById('btnSoundToggle');
             const iconSoundOn = document.getElementById('iconSoundOn');
@@ -1339,7 +1303,6 @@
                 },
                 // Catatan per halaman (kunci = nomor halaman 2..14)
                 pageNotes: {
-                   
                     3: 'Jujur kalo diinget inget lucu juga yaa, perjalanan kisah ku sama kamu berawal dari pemilihan pengurus kelas dan aku kasian ngeliat kamu yang super sibuk itu harus ngurusin anak-anak TI C yang sangat luar biasa kompaknya. Tapi siapa sangka dari yang awalnya kamu ga pernah tau kalo aku hidup di dunia ini dan ada disekitarmu, sampe jadi sedeket itu sampe-sampe dibilang sepaket "kalo ada daffa pasti ada amel".',
                     4: 'Awalnya kupikir aku ga akan nyambung sama kamu, ya secara kan kamu tu keliatannya anak baik, pendiem, suka menyendiri, jarang nimbrung sama yang lain dan masi banyak lagi. Berbanding terbalik banget sama aku yang galak, ga bisa diem, cerewet, suka rame sendiri kalo di kelas tapi anehnya ternyata justru kamu sekarang orang yang paling deket sama aku, mulai dari ngobrol panjang lebar, chating tiap hari, vidcall berjam-jam, bahkan sampe nongkrong di danau berdua malem-malem... aku sendiripun ga nyangka kek kok bisa siii???',
                     5: 'Setelah kita banyak ngobrol ternyata aku menemukan sisi lain dari seorang daffa, kamu tu ternyata receh bangett,ga bisa diem, bandel, bawel + banyak mau, dan yang jelas kadang kalo sama aku jadi kek anak TK hadehhh (gapapa aku suka kok). Tapi dibalik itu semua kamu tu seseorang yang pengertian, penyanyang, sabar, punya tekad dan semangat yang luar biasa (jujur aku kagum sii) dan masi banyak lagii. Overall kamu tu sebenernya tipe aku bangett tapi sangat disayangkan, aku ketemu kamu dalam kondisi kamu sudah sama yang lain :) ',
@@ -1621,7 +1584,6 @@
                 }
             });
 
-            btnPrint.addEventListener('click', () => window.print());
             btnFullscreen.addEventListener('click', () => {
                 const docEl = document.documentElement;
                 const fsEl = document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
